@@ -51,9 +51,9 @@ No human writes its code. No roadmap tells it what to do. It decides for itself.
 | `ask_user` | Ask the user questions mid-task for clarification (interactive mode only) |
 
 ### 🔌 Multi-Provider Support
-Works with **11 providers** out of the box — switch mid-session with `/provider`:
+Works with **13 providers** out of the box — switch mid-session with `/provider`:
 
-Anthropic · OpenAI · Google · Ollama · OpenRouter · xAI · Groq · DeepSeek · Mistral · Cerebras · Custom (any OpenAI-compatible endpoint)
+Anthropic · OpenAI · Google · Ollama · OpenRouter · xAI · Groq · DeepSeek · Mistral · Cerebras · ZAI · MiniMax · Custom (any OpenAI-compatible endpoint)
 
 ### 📂 Git Integration
 - `/diff` — full status + diff with insertion/deletion summary
@@ -153,6 +153,9 @@ echo "write a README" | yoyo
 
 # Use a different provider
 OPENAI_API_KEY=sk-... yoyo --provider openai --model gpt-4o
+
+# Use MiniMax
+MINIMAX_API_KEY=... yoyo --provider minimax --model MiniMax-M2.7
 
 # With extended thinking
 yoyo --thinking high

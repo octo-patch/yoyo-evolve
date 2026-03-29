@@ -875,6 +875,19 @@ fn model_pricing(model: &str) -> Option<(f64, f64, f64, f64)> {
         return Some((0.70, 0.0, 0.0, 0.70));
     }
 
+    // ── MiniMax ────────────────────────────────────────────────────────
+    // https://www.minimaxi.com/platform/price — prices converted from CNY to USD
+    if model.contains("MiniMax-M2") || model.contains("minimax-m2") {
+        if model.contains("highspeed") {
+            return Some((0.14, 0.0, 0.0, 0.70)); // M2.x-highspeed
+        } else {
+            return Some((0.70, 0.0, 0.0, 1.40)); // M2.7 / M2.5
+        }
+    }
+    if model.contains("MiniMax-M1") || model.contains("minimax-m1") {
+        return Some((0.14, 0.0, 0.0, 0.70));
+    }
+
     // ── Groq (hosted models) ─────────────────────────────────────────
     // https://groq.com/pricing/
     if model.contains("llama-3.3-70b") || model.contains("llama3-70b") {
@@ -3033,6 +3046,69 @@ mod tests {
         // glm-5: $0.70/MTok input, $0.70/MTok output
         let cost = estimate_cost(&usage, "glm-5").unwrap();
         assert!((cost - 1.40).abs() < 0.001, "glm-5 cost: {cost}");
+    }
+
+    // ── OpenRouter prefix stripping tests ────────────────────────────
+
+    // ── MiniMax pricing tests ─────────────────────────────────────────
+
+    #[test]
+    fn test_estimate_cost_minimax_m27() {
+        let usage = yoagent::Usage {
+            input: 1_000_000,
+            output: 1_000_000,
+            cache_read: 0,
+            cache_write: 0,
+            total_tokens: 0,
+        };
+        // MiniMax-M2.7: $0.70/MTok input, $1.40/MTok output
+        let cost = estimate_cost(&usage, "MiniMax-M2.7").unwrap();
+        assert!((cost - 2.10).abs() < 0.001, "MiniMax-M2.7 cost: {cost}");
+    }
+
+    #[test]
+    fn test_estimate_cost_minimax_m27_highspeed() {
+        let usage = yoagent::Usage {
+            input: 1_000_000,
+            output: 1_000_000,
+            cache_read: 0,
+            cache_write: 0,
+            total_tokens: 0,
+        };
+        // MiniMax-M2.7-highspeed: $0.14/MTok input, $0.70/MTok output
+        let cost = estimate_cost(&usage, "MiniMax-M2.7-highspeed").unwrap();
+        assert!(
+            (cost - 0.84).abs() < 0.001,
+            "MiniMax-M2.7-highspeed cost: {cost}"
+        );
+    }
+
+    #[test]
+    fn test_estimate_cost_minimax_m25() {
+        let usage = yoagent::Usage {
+            input: 1_000_000,
+            output: 1_000_000,
+            cache_read: 0,
+            cache_write: 0,
+            total_tokens: 0,
+        };
+        // MiniMax-M2.5: $0.70/MTok input, $1.40/MTok output
+        let cost = estimate_cost(&usage, "MiniMax-M2.5").unwrap();
+        assert!((cost - 2.10).abs() < 0.001, "MiniMax-M2.5 cost: {cost}");
+    }
+
+    #[test]
+    fn test_estimate_cost_minimax_m1() {
+        let usage = yoagent::Usage {
+            input: 1_000_000,
+            output: 1_000_000,
+            cache_read: 0,
+            cache_write: 0,
+            total_tokens: 0,
+        };
+        // MiniMax-M1: $0.14/MTok input, $0.70/MTok output
+        let cost = estimate_cost(&usage, "MiniMax-M1").unwrap();
+        assert!((cost - 0.84).abs() < 0.001, "MiniMax-M1 cost: {cost}");
     }
 
     // ── OpenRouter prefix stripping tests ────────────────────────────

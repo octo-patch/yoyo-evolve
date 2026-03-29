@@ -79,7 +79,7 @@ Cost estimation is built in for many providers:
 | Haiku 4.5 | $1.00 | $5.00 |
 | Haiku 3.5 | $0.80 | $4.00 |
 
-Cost estimates are also available for OpenAI, Google, DeepSeek, Mistral, xAI, Groq, ZAI and more.
+Cost estimates are also available for OpenAI, Google, DeepSeek, Mistral, xAI, Groq, ZAI, MiniMax and more.
 
 ## Context window
 
