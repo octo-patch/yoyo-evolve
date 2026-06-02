@@ -91,14 +91,7 @@ pub fn known_models_for_provider(provider: &str) -> &'static [&'static str] {
         ],
         "cerebras" => &["llama-3.3-70b"],
         "zai" => &["glm-4-plus", "glm-4-air", "glm-4-flash"],
-        "minimax" => &[
-            "MiniMax-M2.7",
-            "MiniMax-M2.7-highspeed",
-            "MiniMax-M2.5",
-            "MiniMax-M2.5-highspeed",
-            "MiniMax-M1",
-            "MiniMax-M1-40k",
-        ],
+        "minimax" => &["MiniMax-M3", "MiniMax-M2.7", "MiniMax-M2.7-highspeed"],
         "bedrock" => &[
             "anthropic.claude-opus-4-7",
             "anthropic.claude-sonnet-4-7",
@@ -127,7 +120,7 @@ pub fn default_model_for_provider(provider: &str) -> String {
         "mistral" => "mistral-large-latest".into(),
         "cerebras" => "llama-3.3-70b".into(),
         "zai" => "glm-4-plus".into(),
-        "minimax" => "MiniMax-M2.7".into(),
+        "minimax" => "MiniMax-M3".into(),
         "bedrock" => "anthropic.claude-sonnet-4-20250514-v1:0".into(),
         _ => "claude-opus-4-6".into(),
     }
@@ -181,15 +174,15 @@ mod tests {
 
     #[test]
     fn test_minimax_default_model() {
-        assert_eq!(default_model_for_provider("minimax"), "MiniMax-M2.7");
+        assert_eq!(default_model_for_provider("minimax"), "MiniMax-M3");
     }
 
     #[test]
     fn test_minimax_known_models() {
         let models = known_models_for_provider("minimax");
         assert!(!models.is_empty(), "minimax should have known models");
-        assert!(models.contains(&"MiniMax-M1"));
-        assert!(models.contains(&"MiniMax-M1-40k"));
+        assert!(models.contains(&"MiniMax-M3"));
+        assert!(models.contains(&"MiniMax-M2.7"));
     }
 
     #[test]
